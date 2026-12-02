@@ -1,0 +1,94 @@
+EXCAVADORA ACERO — EXTINCIÓN INVERSA
+Diseño 3D generado dentro de Unity. Para el proyecto existente de Steve.
+
+INCLUYE
+Cabina blindada con cristales color petróleo y reja frontal; carrocería ocre;
+contrapeso con bandas de advertencia; orugas con 28 eslabones por lado;
+ruedas y bujes; brazo de dos articulaciones; pala con cinco dientes;
+pistón telescópico; escape; faros ámbar y baliza giratoria.
+Las luces son superficies emisivas: no incluyen fuentes de luz ni requieren Bloom.
+
+INSTALACIÓN, FUERA DE PLAY
+1. Extrae el ZIP. Copia la carpeta ExcavadoraAcero completa dentro de Assets.
+   Debe quedar Assets/ExcavadoraAcero/ExcavadoraMovimientoVisual.cs
+   y Assets/ExcavadoraAcero/Editor/ExcavadoraAceroBuilder.cs.
+   No pongas el script de movimiento en Editor.
+2. Espera a que Unity termine de compilar. Guarda una copia de la escena.
+3. En Hierarchy selecciona la RAÍZ Enemy_Excavator_TEMP, donde están los
+   componentes de enemigo. No selecciones Player ni Ground_Terrain.
+4. Menú superior: Tools > Extincion Inversa > Crear excavadora en objeto seleccionado.
+5. Aparece el hijo ExcavatorVisual y un prefab en Assets/ExcavadoraAcero/Generated.
+   Guarda la escena con Ctrl+S. No reemplaces el enemigo entero por ese prefab:
+   es exclusivamente el modelo visual, sin IA ni colisiones propias.
+6. Pulsa Play y deja que la IA existente mueva al enemigo. Las orugas y ruedas
+   acompañan el avance y los giros. La torreta vibra, la baliza gira y el brazo
+   se mueve suavemente. No se generan daños ni destinos de navegación.
+
+COMPATIBILIDAD
+El script usa tu clase ExtincionInversa.Enemies.EnemyController y su estado
+EnemyState.Purified, presentes en el código compartido. No reemplaza esa clase.
+Si el nombre cambió o utilizas assembly definitions (.asmdef), habrá que revisar
+la referencia del ensamblado correspondiente. No añadas copias de EnemyController.
+El paquete está pensado para URP y también puede crear materiales Standard.
+No se ha ejecutado en tu editor Unity: revisado como código, requiere prueba en escena.
+
+QUÉ CONSERVA
+No altera EnemyAI, EnemyHealth, EnemyController, PurificationSystem,
+NavMeshAgent, Rigidbody, colliders, posiciones de patrulla, daño ni alcance.
+Oculta únicamente el MeshRenderer que exista en la raíz seleccionada.
+Si el cubo/cápsula provisional está en un HIJO, desmarca solo su MeshRenderer
+manualmente. No desactives la raíz ni elimines su collider.
+No añade música ni sonido de motor.
+
+ALTURA Y TAMAÑO
+El modelo mira hacia +Z y tiene la base cerca de Y=0.
+Si la raíz tiene collider no trigger, el generador toma su borde inferior como
+referencia para los pies de la máquina. Si no hay collider, usa la posición raíz.
+Compensa la escala de la cápsula original al instalarse.
+Si queda alto o enterrado, ajusta SOLO Position Y de ExcavatorVisual.
+Ajusta su escala proporcionalmente si lo necesitas, nunca la raíz del enemigo.
+Si luego modificas la escala de la raíz, revisa de nuevo el tamaño del visual.
+Los colliders anteriores NO se redimensionan: el tamaño visual no cambia el área
+de bloqueo/daño. No añadas colliders a las orugas o al brazo por tu cuenta.
+El NavMesh y los límites del mapa mantienen el comportamiento previo.
+
+PURIFICACIÓN
+La animación mecánica se detiene al detectar EnemyState.Purified.
+No escribe colores ni materiales durante Play, para permitir los cambios de
+purificación. Si PurificationSystem expone Visual Root, asigna ExcavatorVisual
+ a ese campo. Si utiliza una lista de renderers, esa lista deberá incluir los
+renderers del nuevo modelo: conservar una referencia al cubo no purifica la máquina.
+No cambies Vegetation Prefab ni los valores de restauración.
+La sincronización con una animación de ataque no está añadida: se mantiene el
+ataque que ya tienes. El movimiento del brazo es ambiental y no cambia el daño.
+
+AJUSTES DE ANIMACIÓN
+En ExcavatorVisual > Excavadora Movimiento Visual:
+- Animar: activa/desactiva el movimiento decorativo.
+- Vibracion: 0.35 por defecto; 0 para quitar vibración.
+- Movimiento Brazo: 0.45 por defecto; 0 para dejar el brazo quieto.
+- Movement Root: asignado automáticamente al Enemy_Excavator_TEMP seleccionado.
+No necesitas Animator ni clips importados.
+
+SI NO APARECE EL MENÚ
+Comprueba primero la Console. Unity no compila scripts nuevos mientras existan
+ errores rojos. Envía el primer error completo y no borres tus otros componentes.
+
+OTROS ENEMIGOS
+Para otro Enemy_Excavator_TEMP, selecciónalo y repite el menú. No genera dos
+modelos en un mismo objeto. Se comparten los materiales creados. El prefab visual
+se guarda con nombre único para no sobreescribir tus cambios de arte anteriores.
+Para aplicarlo a todas las instancias, revisa los Overrides del prefab ENEMIGO
+completo después de probar una instancia.
+
+RENDIMIENTO
+Modelo formado por piezas geométricas, con eslabones separados para animación.
+No tiene LOD ni una malla combinada. Prueba el rendimiento con la cantidad real
+de excavadoras antes del build WebGL; no está planteado para cientos de máquinas.
+
+REVISIÓN EN PLAY
+1. El diseño aparece y el cubo antiguo no tapa la cabina.
+2. La IA sigue patrullando/persiguiendo como antes.
+3. Las orugas giran al desplazarse y los dientes de la pala permanecen unidos.
+4. Al purificar, comprueba el cambio visual y la restauración.
+5. Comprueba que no hay errores rojos antes de guardar el prefab enemigo.
